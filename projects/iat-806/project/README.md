@@ -46,8 +46,9 @@ The model only explains; it can only point at blocks that really exist on the pa
 | Chat history across pages | ✅ |
 | Highlights on page text | ✅ |
 | Proxy for Cloudflare Workers / Vercel Edge | ✅ |
-| Script-tag build + npm (ESM + types) build | ✅ |
-| Unit tests (31) + browser test | ✅ |
+| Simplified to plain JavaScript (`/explainer/explainer.js`, no build) | ✅ |
+| TypeScript npm version kept for publishing later | ✅ |
+| Tested in a real browser with a fake AI | ✅ |
 | ⚙️ Settings: visitors add their own OpenRouter key | ✅ |
 | Area select ("Select" button, Part 2) | ⏳ shown as "coming soon" |
 | Exact chart registration (bars/points) | 🔮 future work |
@@ -55,7 +56,7 @@ The model only explains; it can only point at blocks that really exist on the pa
 
 ## Tech
 
-TypeScript, Vite (library + single-file builds), Vitest with happy-dom, Biome, Shadow DOM for the widget, OpenRouter (`openrouter/free`) for the model, and an optional Cloudflare Worker proxy.
+Plain JavaScript and CSS (Shadow DOM for the widget) with OpenRouter (`openrouter/free`) for the model. The packaged version in `explainer/` uses TypeScript, Vite and Biome.
 
 ## History
 

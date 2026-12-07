@@ -55,7 +55,9 @@ export const parseReply = (raw: string, ctx: ValidationContext): AssistantReply 
   }
 
   const obj = data as Record<string, unknown>
-  const answer = str(obj.answer, 2000)
+  const omen = ctx.persona === 'sage' ? str(obj.omen, 800) : ''
+  // Sage replies with an omen only; plain replies need an answer
+  const answer = str(obj.answer, 2000) || omen
   if (!answer) return fallbackReply()
 
   const keyPoints = (Array.isArray(obj.keyPoints) ? obj.keyPoints : [])
@@ -80,8 +82,6 @@ export const parseReply = (raw: string, ctx: ValidationContext): AssistantReply 
     })
     .filter((f) => f.label)
     .slice(0, MAX_FOLLOW_UPS)
-
-  const omen = ctx.persona === 'sage' ? str(obj.omen, 300) : ''
 
   return {
     answer,

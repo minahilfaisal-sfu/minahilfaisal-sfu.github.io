@@ -65,7 +65,7 @@ if (!document.querySelector('link[rel="icon"]')) {
     });
   const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
 
-  add("explainer/explainer.iife.js")
+  add("explainer/explainer.js")
     // The dev key file only exists on your computer; skip it if missing
     .then(() => (isLocal ? add("explainer/dev-key.local.js").catch(() => {}) : null))
     .then(() => add("explainer/config.js"))

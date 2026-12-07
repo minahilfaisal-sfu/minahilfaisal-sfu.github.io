@@ -438,11 +438,14 @@ export class Explainer {
 
   private renderReply(reply: AssistantReply, canPin: boolean): HTMLElement {
     const box = el(this.doc, 'div', { class: 'msg assistant' })
-    if (reply.omen && this.persona === 'sage') {
+    // Sage speaks only in omens: no plain answer, no key points
+    const omenOnly = this.persona === 'sage' && !!reply.omen && !reply.fallback
+    if (omenOnly) {
       box.appendChild(el(this.doc, 'p', { class: 'omen' }, `“${reply.omen}”`))
+    } else {
+      box.appendChild(el(this.doc, 'p', reply.fallback ? { class: 'error' } : {}, reply.answer))
     }
-    box.appendChild(el(this.doc, 'p', reply.fallback ? { class: 'error' } : {}, reply.answer))
-    if (reply.keyPoints.length > 0) {
+    if (!omenOnly && reply.keyPoints.length > 0) {
       const list = el(this.doc, 'ul')
       for (const point of reply.keyPoints) list.appendChild(el(this.doc, 'li', {}, point))
       box.appendChild(list)
@@ -539,7 +542,7 @@ export class Explainer {
     const turn: ChatTurn = { role: 'assistant', reply, at: Date.now(), page: pageRef }
     this.conversation.add(turn)
     this.messagesEl.appendChild(this.renderReply(reply, true))
-    this.liveEl.textContent = reply.answer
+    this.liveEl.textContent = this.persona === 'sage' && reply.omen ? reply.omen : reply.answer
     this.renderChips(reply.followUps, 'chip')
     this.setBusy(false)
     this.messagesEl.scrollTop = this.messagesEl.scrollHeight

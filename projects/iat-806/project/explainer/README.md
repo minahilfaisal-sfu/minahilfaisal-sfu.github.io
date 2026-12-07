@@ -112,8 +112,6 @@ This package currently lives inside my website repo, at `projects/iat-806/projec
 cd projects/iat-806/project/explainer
 pnpm install         # once (npm install also works)
 
-pnpm test            # unit tests (happy-dom)
-pnpm test:watch      # re-run tests while you edit
 pnpm lint            # Biome + type check
 pnpm build           # dist/index.js, dist/proxy.js, dist/explainer.iife.js
 pnpm build:site      # build, then copy explainer.iife.js into the website's /explainer/ folder
@@ -141,4 +139,4 @@ scripts/               copy-to-site helper
 
 ## Credits
 
-Tooling and conventions (TypeScript, Vite, Vitest, Biome and the shared `@lokalise/tsconfig` / `@lokalise/biome-config` presets) come from Lokalise's open-source [shared-ts-libs](https://github.com/lokalise/shared-ts-libs) template.
+Tooling and conventions (TypeScript, Vite, Biome and the shared `@lokalise/tsconfig` / `@lokalise/biome-config` presets) come from Lokalise's open-source [shared-ts-libs](https://github.com/lokalise/shared-ts-libs) template.

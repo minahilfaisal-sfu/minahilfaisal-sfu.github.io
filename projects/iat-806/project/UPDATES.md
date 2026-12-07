@@ -7,7 +7,7 @@
 
 - **Started from a public template:** Lokalise's open-source `shared-ts-libs`
   - Dropped the ~40 company libraries it came with
-  - Kept only the base skeleton: TypeScript, build, testing and code-style tools
+  - Kept only the base skeleton: TypeScript, build and code-style tools
 - **Built the library on top of it**
   - Reads the page a visitor is on (headings, text, lists, tables, images)
   - Sends it with the visitor's question to a free AI model through the **OpenRouter API**
@@ -18,7 +18,8 @@
   - Highlights the part of the page an answer comes from
   - Chat follows you from page to page
 - **Added it to my website** with one script, so it runs on every page
-- **36 automated tests**, plus a test in a real browser with a fake AI
+- **Tested in a real browser** with a fake AI (automated tests removed to keep the class project simple)
+- **Simplified** the version on my site to one plain JavaScript file (like my labs), no build step; kept the TypeScript version for publishing
 
 ## Features added along the way
 

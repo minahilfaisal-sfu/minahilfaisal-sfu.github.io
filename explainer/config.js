@@ -7,14 +7,8 @@
 // ===========================================================
 
 Explainer.init({
-  // Visitors add their own free OpenRouter key with the ⚙️ button in the
-  // chat. Their key stays in their browser and is only sent to OpenRouter,
-  // so this site needs no server and never sees anyone's key.
-  allowUserKey: true,
-
-  // Optional: a proxy that holds YOUR key, so visitors don't need one
-  // (see README.md, "Optional: a proxy"). Leave empty to use visitor keys.
-  endpoint: "", // e.g. "https://explainer-proxy.<you>.workers.dev"
+  // Visitors add their own free OpenRouter key with the ⚙ button in the
+  // chat. It stays in their browser and is only sent to OpenRouter.
 
   // Only used when previewing on localhost (see dev-key.example.js)
   devApiKey: window.EXPLAINER_DEV_KEY,
@@ -24,7 +18,6 @@ Explainer.init({
 
   // Where the bubble sits: "bottom-right", "bottom-left", "top-right", "top-left"
   position: "bottom-right",
-  offset: { x: 20, y: 20 },
   accentColor: "#3d6b4f",
 
   persona: "plain", // visitors can flip the Sage toggle (a grumpy dragon who only gives hints)
