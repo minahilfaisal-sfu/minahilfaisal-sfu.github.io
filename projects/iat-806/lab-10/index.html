@@ -1,12 +1,102 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab 10 — Minahil Faisal</title>
+
+    <!-- Three folders deep, so three levels up to the stylesheet -->
+    <link rel="stylesheet" href="../../../style.css" />
+    <!-- Shared header: <site-header> -->
+    <script src="../../../header.js"></script>
+
+    <!-- p5.js, version 2.3.3. Every sketch page needs this line. -->
     <script src="https://cdn.jsdelivr.net/npm/p5@2.3.3/lib/p5.min.js"></script>
-    <title>Week 10</title>
+
+    <!-- Your code. Keep sketch.js last. -->
+    <script src="personalities.js"></script>
+    <script src="sketch.js"></script>
   </head>
   <body>
-    <script src="sketch.js"></script>
+    <site-header></site-header>
+
+    <main>
+      <a class="back" href="../index.html">&larr; IAT 806</a>
+
+      <h1>Lab 10 — Designing for Change</h1>
+      <p class="tagline">
+        Creating new behaviors for creatures based on their interactions with
+        objects outside.
+      </p>
+
+      <!-- The canvas p5 creates gets placed right here. -->
+      <div id="sketch-holder"></div>
+
+      <h2>Notes</h2>
+      <p>
+        Creatures wander around, chase the mouse when it comes close, and run
+        away when you click near them. Instead of checking
+        <code>if (this.type === "brave")</code> everywhere, each creature has a
+        personality object that knows how to <code>chase()</code>,
+        <code>flee()</code>, and what color it is. Adding a new kind of creature
+        is now one new class in <code>personalities.js</code>.
+      </p>
+
+      <h2>What I added</h2>
+      <ul>
+        <li>
+          <strong>A new state: dizzy.</strong> After fleeing, creatures turn
+          pink and stumble around, with a small chance each frame to recover and
+          go back to wandering.
+        </li>
+        <li>
+          <strong>Something new to react to: food.</strong> Press
+          <kbd>f</kbd> to drop food where the mouse is. Each creature goes for
+          whichever is closer, the food or the mouse, without any change to the
+          <code>Creature</code> class.
+        </li>
+        <li>
+          <strong>A new personality: Shy.</strong> Pink creatures that follow
+          you but always stop 70 pixels away, and flee fairly fast.
+        </li>
+        <li>
+          <strong>Bonus: used all three ideas</strong> (a state, a new target,
+          and a new personality).
+        </li>
+        <li>
+          <strong>Bonus: a state only one personality goes into.</strong>
+          Brave creatures sometimes stop mid-chase, turn orange, and spin in a
+          little circle before carrying on. No one else dances.
+        </li>
+        <li>
+          <strong>Bonus: each personality has its own size.</strong> Brave ones
+          are big, Timid ones are small, and Shy ones are in between. The size
+          lives in <code>Personality</code>, so <code>show()</code> just asks
+          for it.
+        </li>
+        <li>
+          <strong>Bonus: shuffle personalities.</strong> Press <kbd>p</kbd> to
+          give every creature a new random personality while the sketch runs.
+        </li>
+      </ul>
+
+      <h2>How to play</h2>
+      <ul>
+        <li>Move the mouse near the creatures to get them to chase you.</li>
+        <li>Click near them to scare them away.</li>
+        <li>Press <kbd>f</kbd> to drop food.</li>
+        <li>Press <kbd>p</kbd> to shuffle everyone's personality.</li>
+      </ul>
+
+      <a
+        class="link"
+        href="https://github.com/minahilfaisal-sfu/minahilfaisal-sfu.github.io/tree/main/projects/iat-806/lab-10"
+        >View the Codebase</a
+      >
+    </main>
+
+    <footer>
+      <p><a href="../index.html">&larr; Back to IAT 806</a></p>
+    </footer>
   </body>
 </html>
