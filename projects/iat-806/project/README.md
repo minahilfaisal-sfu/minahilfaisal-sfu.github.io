@@ -22,15 +22,15 @@ This connects to my thesis: the same library is meant to become the AI assistant
 - **Highlights its sources.** Answers outline the parts of the page they refer to; 📍 pins re-show them.
 - **Follow-up chips and a text box.** Chips are suggested by the AI; links can only go to pages the site lists.
 - **Follows you across pages.** The chat is kept for the browser tab and notes when you move to a new page.
-- **Sage persona toggle.** A tired, sarcastic dragon who never gives a straight answer: an ominous sigh, a riddle that points to where the answer lives, and highlights on the page. Darker, glowing theme. Hints stay true to the page.
-- **Safe by design.** The page text is treated as data, never as instructions. Replies are checked before they're shown. Visitors use their own free OpenRouter key (stored only in their browser, sent only to OpenRouter), so the site needs no server; a site can instead run the included proxy to hold its own key.
+- **Sage persona toggle.** A wise, ominous dragon who never explains: only a cryptic omen that hints where the answer lives, plus highlights on the page. Darker, glowing theme. Hints stay true to the page.
+- **Safe by design.** The page text is treated as data, never as instructions. Replies are checked before they're shown. Visitors use their own free OpenRouter key (stored only in their browser, sent only to OpenRouter), so the site needs no server. (The packaged TypeScript version also includes an optional proxy.)
 
 ## How it works
 
 ```
 Visitor asks ──► read the page (tagged blocks b0, b1, …)
              ──► build prompt: rules + site info + page data + recent chat
-             ──► OpenRouter free model (visitor's own key, or the site's proxy)
+             ──► OpenRouter free model (visitor's own key)
              ──► check the JSON reply: drop invented highlights and links
              ──► show answer, highlights, follow-up chips (Sage: omen + riddling hints instead of answers)
 ```
@@ -45,7 +45,7 @@ The model only explains; it can only point at blocks that really exist on the pa
 | Page reading with ignore rules and a size budget | ✅ |
 | Chat history across pages | ✅ |
 | Highlights on page text | ✅ |
-| Proxy for Cloudflare Workers / Vercel Edge | ✅ |
+| Optional proxy (in the packaged TypeScript version) | ✅ |
 | Simplified to plain JavaScript (`/explainer/explainer.js`, no build) | ✅ |
 | TypeScript npm version kept for publishing later | ✅ |
 | Tested in a real browser with a fake AI | ✅ |

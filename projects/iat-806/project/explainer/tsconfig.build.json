@@ -1,7 +1,0 @@
-{
-  "extends": ["./tsconfig.json", "@lokalise/tsconfig/build-public-lib"],
-  "include": ["src/**/*"],
-  "compilerOptions": {
-    "emitDeclarationOnly": true
-  }
-}

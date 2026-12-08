@@ -20,7 +20,7 @@ Explainer.init({
   position: "bottom-right",
   accentColor: "#3d6b4f",
 
-  persona: "plain", // visitors can flip the Sage toggle (a grumpy dragon who only gives hints)
+  persona: "plain", // visitors can flip the Sage toggle (a dragon who only answers in riddles and highlights)
   title: "Ask about this page",
 
   site: {

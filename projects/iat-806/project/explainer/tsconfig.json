@@ -1,7 +1,0 @@
-{
-  "extends": "@lokalise/tsconfig/bundler-dom",
-  "include": ["src/**/*", "vite.config.ts", "vite.iife.config.ts"],
-  "compilerOptions": {
-    "lib": ["ES2023", "DOM", "DOM.Iterable"]
-  }
-}

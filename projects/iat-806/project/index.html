@@ -49,7 +49,7 @@
         <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">OpenRouter key</a>;
         it stays in your browser and is only sent to OpenRouter. Then ask it
         what this page is about, or flip the <em>Sage</em> switch
-        for a grumpy dragon who only gives hints.
+        for a dragon who only answers in riddles and highlights.
       </p>
 
       <h2>What it does</h2>
@@ -64,8 +64,8 @@
         <li>Reads headings, text, lists, tables and image descriptions; skips menus, footers and forms.</li>
         <li>Highlights the exact paragraph or heading an answer comes from.</li>
         <li>Suggested follow-up questions, plus a text box for your own.</li>
-        <li><strong>Sage</strong> persona: a tired, sarcastic dragon who never answers straight. It sighs, speaks in riddles, and points at where the answer already is on the page.</li>
-        <li>Visitors bring their own free OpenRouter key through a ⚙️ settings panel, so the site needs no server; sites can instead run a small proxy with their own key.</li>
+        <li><strong>Sage</strong> persona: a wise, ominous dragon who never explains. It only speaks in cryptic omens and highlights where the answer is on the page.</li>
+        <li>Visitors bring their own free OpenRouter key through a ⚙️ settings panel, so the site needs no server.</li>
         <li>Checks every reply before showing it.</li>
       </ul>
 
@@ -93,7 +93,7 @@
       <ol>
         <li><strong>Read the page:</strong> walk the main content and tag each readable block (<code>b0</code>, <code>b1</code>, …).</li>
         <li><strong>Build the prompt:</strong> rules, the site's description, the page data (marked as untrusted) and the recent chat.</li>
-        <li><strong>Ask the model:</strong> a free model on OpenRouter, using the visitor's own key (or the site's proxy).</li>
+        <li><strong>Ask the model:</strong> a free model on OpenRouter, using the visitor's own key.</li>
         <li><strong>Check the reply:</strong> drop highlights for blocks that don't exist and links the site didn't list.</li>
         <li><strong>Show it:</strong> answer, highlights and chips, in a widget isolated with Shadow DOM so the site's styles can't break it.</li>
       </ol>
@@ -110,11 +110,13 @@
       </p>
 
       <h2>How to use it</h2>
-      <p>On a plain HTML site, add the file and a config on every page:</p>
-      <pre><code>&lt;script src="explainer.iife.js"&gt;&lt;/script&gt;
+      <p>
+        Copy <code>explainer.js</code> and <code>explainer.css</code> into a
+        site, then add this to every page (or to a file every page loads):
+      </p>
+      <pre><code>&lt;script src="explainer.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   Explainer.init({
-    allowUserKey: true, // visitors add their own key in ⚙️
     position: "bottom-right",
     site: {
       name: "My Site",
@@ -123,10 +125,10 @@
     },
   });
 &lt;/script&gt;</code></pre>
-      <p>In an app with a bundler:</p>
-      <pre><code>import { init } from "@minahilfaisal-sfu/explainer";
-
-init({ allowUserKey: true, site: { name: "My App" } });</code></pre>
+      <p>
+        Visitors add their own free OpenRouter key with the ⚙ button the
+        first time they ask a question.
+      </p>
       <p>
         Mark sections with <code>data-explainer-context="…"</code> to give the
         assistant hints, or <code>data-explainer-ignore</code> to keep them private.
@@ -135,7 +137,7 @@ init({ allowUserKey: true, site: { name: "My App" } });</code></pre>
       <h2>Status</h2>
       <p>
         Working: the widget, page reading, highlights, chat across pages, the
-        Sage persona, visitor API keys and an optional proxy. Next: area select (the dashed
+        Sage persona and visitor API keys. Next: area select (the dashed
         <em>Select</em> button), exact highlighting of chart bars and points,
         and a small study comparing the plain and Sage personas.
       </p>

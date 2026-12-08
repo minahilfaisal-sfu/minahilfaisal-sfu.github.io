@@ -23,7 +23,7 @@
 
 ## Features added along the way
 
-- **Sage persona:** a tired, sarcastic dragon who never gives a straight answer, only hints and "it's right there, can you not read?"
+- **Sage persona:** a wise, ominous dragon who never explains; it only speaks in cryptic omens and highlights where the answer is
 - **⚙️ Settings button:** visitors add their own free OpenRouter key
   - Added because a public site can't safely hide my key
   - Their key stays in their browser; no server needed
