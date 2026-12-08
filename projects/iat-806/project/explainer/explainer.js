@@ -218,7 +218,11 @@ SAGE NEVER EXPLAINS. This overrides "keep it short and plain".
     };
     find(".gear").onclick = () => showSettings(ui.settings.hidden);
     ui.sage.onclick = () => setPersona(persona === "sage" ? "plain" : "sage");
-    ui.panel.onkeydown = (event) => event.key === "Escape" && setOpen(false);
+    // Escape closes the panel. (Use an if, not "&&": returning false from an
+    // on... handler cancels the keypress, which would block typing.)
+    ui.panel.onkeydown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
 
     ui.composer.onsubmit = (event) => {
       event.preventDefault();
