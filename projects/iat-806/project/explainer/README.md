@@ -12,7 +12,7 @@ The chat bubble that appears on every page of this site. Plain JavaScript, no bu
 | `dev-key.example.js` | Template for a private key used only on localhost |
 | `dev-key.local.js` | Your private key (you create it; git ignores it) |
 
-`header.js` (one folder up) loads `explainer.js`, then `config.js`, on every page.
+`header.js` (at the root of the site) loads `explainer.js`, then `config.js`, from this folder on every page.
 
 ## How `explainer.js` works
 
@@ -65,4 +65,4 @@ Hints for the assistant, in any page's HTML:
 
 ## The packaged version
 
-A TypeScript version built for publishing to npm (with a build and an optional key-hiding proxy) is kept in `projects/iat-806/project/explainer/`. The site doesn't use it; it's there for publishing later.
+A TypeScript version built for publishing to npm (with a build and an optional key-hiding proxy) is kept separately, outside this repo. The site doesn't use it.

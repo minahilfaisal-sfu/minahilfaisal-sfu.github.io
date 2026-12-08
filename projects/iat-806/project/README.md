@@ -23,7 +23,7 @@ This connects to my thesis: the same library is meant to become the AI assistant
 - **Follow-up chips and a text box.** Chips are suggested by the AI; links can only go to pages the site lists.
 - **Follows you across pages.** The chat is kept for the browser tab and notes when you move to a new page.
 - **Sage persona toggle.** A wise, ominous dragon who never explains: only a cryptic omen that hints where the answer lives, plus highlights on the page. Darker, glowing theme. Hints stay true to the page.
-- **Safe by design.** The page text is treated as data, never as instructions. Replies are checked before they're shown. Visitors use their own free OpenRouter key (stored only in their browser, sent only to OpenRouter), so the site needs no server. (The packaged TypeScript version also includes an optional proxy.)
+- **Safe by design.** The page text is treated as data, never as instructions. Replies are checked before they're shown. Visitors use their own free OpenRouter key (stored only in their browser, sent only to OpenRouter), so the site needs no server. (A separate TypeScript package version, kept outside this repo, also includes an optional proxy.)
 
 ## How it works
 
@@ -45,9 +45,9 @@ The model only explains; it can only point at blocks that really exist on the pa
 | Page reading with ignore rules and a size budget | ✅ |
 | Chat history across pages | ✅ |
 | Highlights on page text | ✅ |
-| Optional proxy (in the packaged TypeScript version) | ✅ |
-| Simplified to plain JavaScript (`/explainer/explainer.js`, no build) | ✅ |
-| TypeScript npm version kept for publishing later | ✅ |
+| Optional proxy (in the separate TypeScript package) | ✅ |
+| Simplified to plain JavaScript (`explainer/explainer.js`, no build) | ✅ |
+| TypeScript npm version kept separately for publishing later | ✅ |
 | Tested in a real browser with a fake AI | ✅ |
 | ⚙️ Settings: visitors add their own OpenRouter key | ✅ |
 | Area select ("Select" button, Part 2) | ⏳ shown as "coming soon" |
@@ -56,7 +56,7 @@ The model only explains; it can only point at blocks that really exist on the pa
 
 ## Tech
 
-Plain JavaScript and CSS (Shadow DOM for the widget) with OpenRouter (`openrouter/free`) for the model. The packaged version in `explainer/` uses TypeScript, Vite and Biome.
+Plain JavaScript and CSS (Shadow DOM for the widget) with OpenRouter (`openrouter/free`) for the model. The separate packaged version uses TypeScript, Vite and Biome.
 
 ## History
 
